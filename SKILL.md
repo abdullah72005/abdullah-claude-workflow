@@ -89,8 +89,8 @@ Plain readable text. No JSON, and no raw logs unless the user asks. Name an agen
 `docs/agent-handoffs/<task>/` holds the batch files, fix briefs, `design.md`, `mockup/`, `shots/`, `reports/` and `run.md`. It is never committed.
 
 - **Save every report** an agent returns to you, word for word, as `reports/b<NN>-<role>-r<round>.md` (explorers: `reports/explorer-<n>.md`; the final check: `reports/final-acceptor.md`).
-- **`run.md`** is short: the request word for word; base commit; baseline; models and efforts; Git permissions; the user's later changes word for word; current batch; correction rounds used; next step. Update it at each step, and reread it after the conversation is compacted.
-- **Order matters**, because snapshots hash this folder: save reports and update `run.md` **before** the snapshot that precedes a dispatch; write nothing while an implementer, reviewer or acceptor runs; when it returns, take the after-snapshot and compare **before** you save its report.
+- **`run.md`** is short: the request word for word; base commit; baseline; `OLD_SCRATCH`; models and efforts; Git permissions; the user's later changes, and your questions with their answers, word for word; the number of batches the user approved; current batch; `BATCH_BASE`; `CANDIDATE`; correction rounds used; next step. Update it at each step, and reread it after the conversation is compacted.
+- **Order matters**, because snapshots hash this folder: save reports and update `run.md` **before** the snapshot that precedes a dispatch; write nothing while an implementer, reviewer or acceptor runs; when a reviewer or acceptor returns, take the after-snapshot and compare **before** you save its report.
 
 ## Snapshot
 
@@ -132,10 +132,10 @@ Only a build, test or device run counts: ignore your own check, chat, shells and
 
    Warn the user about each of these: `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` is set (it overrides every model choice here); `CLAUDE_CODE_EFFORT_LEVEL` is set (it overrides every effort); `includeGitInstructions` is not `false` and `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` is not set (the reviewer would see recent commit messages). If `baseRef` is not `"head"`, parallel writers would start from the remote's branch: plan `Writers: 1` and say why.
 3. `git rev-parse --show-toplevel` must be the repository the request is about. If not, stop and ask the user to start Claude Code in that project.
-4. For each named skill, find its file: `ls ~/.claude/skills/<name>/SKILL.md ~/.agents/skills/<name>/SKILL.md .claude/skills/<name>/SKILL.md .agents/skills/<name>/SKILL.md 2>/dev/null`. A `/word` or `$word` with no file and no loaded skill is not a skill: leave it in the request. If the user clearly asked for a skill that has no file, tell the user and ask whether to continue without it. Do the same lookup for the backticked skill names in the "Picking skills" table (not `/code-review` or a file path); leave out any with no file and say which.
+4. For each named skill, find its file: `ls ~/.claude/skills/<name>/SKILL.md ~/.agents/skills/<name>/SKILL.md .claude/skills/<name>/SKILL.md .agents/skills/<name>/SKILL.md 2>/dev/null`. A `/word` or `$word` with no file and no loaded skill is not a skill: leave it in the request. If the user clearly asked for a skill that has no file, tell the user and ask whether to continue without it. Do the same lookup for the backticked skill names in the "Picking skills" table (not `/code-review` or a file path); leave out any with no file and say which. For these table names take the global copy (`~/.claude/skills` or `~/.agents/skills`), not a project's, unless the user names the project one.
 5. Pick a short `<task>` slug. The handoff folder is `docs/agent-handoffs/<task>/`; if it already exists, add a suffix. Exception: if the user asks you to execute an approved brief that is already under `docs/agent-handoffs/`, use its folder.
 6. `GIT` = the Git actions the user asked for and when, or none. You run them; no agent does. If they asked for a new branch, create it now. Push plainly, never with force; if a Git action fails or is rejected, stop and tell the user.
-7. Take a snapshot. `BASE` = HEAD, `BASELINE` = the status lines. Existing uncommitted changes are the user's: never discard, stash or commit them.
+7. Take a snapshot. `BASE` = HEAD, `BASELINE` = the status lines. Existing uncommitted changes are the user's: never discard, stash or commit them. From the project root, also run `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'` and keep its output as `OLD_SCRATCH`: those files are the user's too.
 8. Write `run.md`.
 
 ### 2. Plan (you)
@@ -165,7 +165,7 @@ Run steps 3–6 for each batch file, in order.
    - The work is committed: HEAD differs from `BATCH_BASE`, and in a correction round also from the previous `CANDIDATE`.
    - `git status --porcelain --untracked-files=all` shows nothing beyond `BASELINE`, the handoff folder and test caches.
    - No path containing `tdd_scratch` appears in that status or in `git diff --name-only BASE HEAD`.
-   - `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'` prints nothing (the global gitignore hides scratch files from `git status`).
+   - `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'`, run from the project root, prints nothing that `OLD_SCRATCH` does not hold (the global gitignore hides scratch files from `git status`).
    - No `docs/agent-handoffs/` path appears in `git diff --name-only BASE HEAD`.
 
 ### 4. Test
@@ -249,7 +249,7 @@ Every brief is self-contained. Copy the template, fill every field and add no op
 Agent(subagent_type: "ac-<role>",
   description: "<role> · <task> · <round>",
   prompt: <brief>,
-  run_in_background: true)
+  run_in_background: true)   # where the tool has it
 ```
 
 Add `model` or `effort` only for the user's per-run change. Never pass `isolation`: only the implementer isolates, for its writers.

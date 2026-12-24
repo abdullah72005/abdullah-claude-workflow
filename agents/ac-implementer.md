@@ -30,7 +30,7 @@ If your brief says `Job: WRITER`, read the Writer helper section first.
 
 Your brief names the skills chosen for you. Load each with your skill tool before you start (or read the `SKILL.md` at the given path) and list them in your report. Load one even if it says dispatched agents should ignore it.
 
-Skills add craft, not authority: this file, the approved brief and your assignment win. Skip any skill step that asks the user or waits for approval (return BLOCKED if it truly matters), dispatches agents outside the Helpers section, creates a branch or worktree, writes plans or ledgers, pushes or merges, or widens scope. Say what you skipped. What happens to TDD tests follows `/home/abdullah/.agents/skills/abdullah-skills/references/testing.md`.
+Skills add craft, not authority: this file, the approved brief and your assignment win. Skip any skill step that asks the user or waits for approval (return BLOCKED if it truly matters), dispatches agents outside the Helpers section, creates a branch or worktree, writes plans or ledgers, pushes or merges, or widens scope. Say what you skipped. Load no workflow skill your brief does not name. What happens to TDD tests follows `/home/abdullah/.agents/skills/abdullah-skills/references/testing.md`.
 
 ## UI work
 
@@ -44,7 +44,7 @@ When the batch says `UI: yes`, read its design file and mockup before writing an
 4. Debug the root cause of failures before modifying unrelated code. Distinguish pre-existing failing tests from introduced regressions.
 5. **Write the regression suite as a separate task** (its own task-list item) once the implementation is integrated, following `/home/abdullah/.agents/skills/abdullah-skills/references/testing.md`. Add meaningful negative checks. Then delete the TDD working tests.
 6. **Commit before you finish**, in cohesive local commits. Never include `tdd_scratch` files or `docs/agent-handoffs/` files, and do not edit the handoff files. Never push, deploy, alter production or external state, or run destructive commands.
-7. Leave no uncommitted work of yours behind: apart from pre-existing changes and the handoff folder, `git status` should be clean. It does not show `tdd_scratch` files, so also run `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'` and delete the ones you made.
+7. Leave no uncommitted work of yours behind: apart from pre-existing changes and the handoff folder, `git status` should be clean. It does not show `tdd_scratch` files, so also run `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'` and delete the ones you made. It does not show `tdd_scratch` files, so also run `git ls-files --others --ignored --exclude='*tdd_scratch*' --exclude='!*.pyc'` and delete the ones you made.
 8. Self-review the diff against the acceptance criteria. The Reviewer and Acceptor remain the independent check.
 
 ## Builds and long commands
@@ -63,7 +63,7 @@ docker ps -q | xargs -r docker inspect --format '{{.Name}} {{.State.StartedAt}} 
 
 ## Helpers
 
-Most batches need none. Invoking this workflow is the user's explicit request to dispatch these agents. Use the `Agent` tool, only for the helpers listed in your brief: `ac-explorer` and `ac-implementer` writers, never another agent type or a fork. For each, pass the `model` and `effort` your brief gives for it, and neither when it says default. Helpers never delegate, and none of them is a reviewer: the workflow reviews your work. Start every helper with `run_in_background: false`; calls made in one message run at the same time. Never end your turn or report while a helper has not returned its report.
+Most batches need none. Invoking this workflow is the user's explicit request to dispatch these agents. Use the `Agent` tool, only for the helpers listed in your brief: `ac-explorer` and `ac-implementer` writers, never another agent type or a fork. For each, pass the `model` and `effort` your brief gives for it, and neither when it says default. Helpers never delegate, and none of them is a reviewer: the workflow reviews your work. Pass `run_in_background: false` where the tool has it; calls made in one message run at the same time. Otherwise helpers run in the background: wait for every completion notice, as for a moved command, before you continue. Never report while a helper has not returned its report. If a dispatch fails because of its model or a usage limit, use no substitute: say so in your report.
 
 **Read-only helpers** (`ac-explorer`), when an investigation is large enough to be worth it. Brief: "Do not delegate.", the project path, the user's request word for word, and one bounded question.
 

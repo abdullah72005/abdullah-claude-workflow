@@ -20,7 +20,7 @@ You decide who gets skills, with the `Implementer skills:` and `Reviewer skills:
 - Only skills from the "Picking skills" table of `abdullah-skills` and `USER_SKILLS`, and only where they help that role.
 - Every `UI: yes` batch gets `impeccable`, for the Implementer and the Reviewer.
 - `abdullah-skills` is a sheet for picking skills: do not assign it, give each role the skills themselves. For example, the Implementer gets `test-driven-development`, `diagnosing-bugs` when there is a real failure to find and `verification-before-completion`; use `brainstorming` yourself when requirements are open. Assign `improve-codebase-architecture` only if the user asked for architecture cleanup.
-- Never assign `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `finishing-a-development-branch` or `requesting-code-review`: this workflow already does that work. If the user chose `subagent-driven-development` or `dispatching-parallel-agents`, they want helpers: use `Writers:` where the work really splits.
+- Never assign `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `finishing-a-development-branch`, `requesting-code-review` or `/code-review`: this workflow already does that work. If the user chose `subagent-driven-development` or `dispatching-parallel-agents`, they want helpers: use `Writers:` where the work really splits.
 - The Reviewer is read-only: give it only skills that carry review knowledge, such as a design skill for UI review.
 
 ## UI and UX
