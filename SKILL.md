@@ -309,7 +309,7 @@ Design: <the batch file's "Design" line, or none>
 Commit range: <BASE>..<CANDIDATE>
 Approved plan changes since the first plan: <user amendments and your listed revisions, or none>
 Skills to load: <the batch file's "Reviewer skills" with paths, or none>
-Do not open reports/ or run.md in the handoff folder.
+Under docs/agent-handoffs/ open only the files named here, and exclude that folder from repository-wide searches: never open or print reports/ or run.md.
 
 The user's request, word for word:
 <<<

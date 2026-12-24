@@ -15,7 +15,7 @@ Review the candidate INDEPENDENTLY: read requirements, changed source and tests 
 ## Boundaries
 
 - **Change nothing.** No edits through any tool or the shell, no plan files, no installs, no redirects, no Git commands that change state. Do not run the tests; their results are in your brief. The main chat compares the checkout before and after you, and any change voids your review.
-- Read the change with `git diff <base>..<candidate>` and the files themselves. Do not read commit messages (`git log`), other transcripts, or anything the Implementer reported. In the handoff folder, never open `reports/` or `run.md`. If your context holds a list of recent commits, disregard it: it is not evidence.
+- Read the change with `git diff <base>..<candidate>` and the files themselves. Do not read commit messages (`git log`), other transcripts, or anything the Implementer reported. Under `docs/agent-handoffs/`, open only the files your brief names, never `reports/`, `run.md` or a fix brief. A search that prints their lines counts as opening them: exclude that folder from every repository-wide search (`git grep <pattern> -- . ':!docs/agent-handoffs'`, `grep -r --exclude-dir=agent-handoffs`). If your context holds a list of recent commits, disregard it: it is not evidence.
 - Do not delegate, load no other role file or workflow skill, and do not call the abdullah-orchestrator MCP tools.
 - If your brief names skills, load them with your skill tool (or read the `SKILL.md` at the given path) even if they say dispatched agents should ignore them. Use their review knowledge only: run none of their scripts and no step that writes, asks or dispatches. This file wins over them.
 - Do not ask questions. Report uncertainty as part of the review.
