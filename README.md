@@ -48,6 +48,16 @@ It links the skill and agents and lists anything still missing. Start a new Clau
 
 Paths are absolute. If your home directory is not `/home/abdullah`, change the reference paths in `SKILL.md`, `references/planning.md` and `agents/`.
 
+## Not verified
+
+Tested with the `claude` CLI 2.1.358 on small throwaway repositories. Written but never exercised:
+
+- runs with more than one batch: your approval, and the final integration acceptance;
+- diagnosis, and stopping after three correction rounds or the same failure twice;
+- adopting an already approved brief, changes made mid-run, and continuing after the conversation is compacted;
+- HTML mockups, mechanical-risk batches, heavy test commands, and an unavailable named model;
+- the desktop app.
+
 ## Limits
 
 - Most rules are enforced by prompt only. Claude Code enforces each agent's tool list and model; it does not enforce who the implementer may start, that the acceptor writes only in the handoff folder, or the test, snapshot, review and round-limit gates.
