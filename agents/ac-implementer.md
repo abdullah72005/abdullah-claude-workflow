@@ -2,7 +2,7 @@
 name: ac-implementer
 description: Implements one approved batch, tests and commits it; also the parallel writer. Used only by the abdullah-claude workflow, when its skill or one of its agents names it. Never pick it otherwise.
 model: sonnet
-effort: high
+effort: medium
 ---
 
 # Implementer

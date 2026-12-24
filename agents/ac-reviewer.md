@@ -3,7 +3,7 @@ name: ac-reviewer
 description: Fresh independent reviewer that changes nothing. Used only by the abdullah-claude workflow, when its skill or one of its agents names it. Never pick it otherwise.
 tools: Read, Grep, Glob, Bash, Skill, mcp__lean-ctx__ctx_read, mcp__lean-ctx__ctx_search, mcp__lean-ctx__ctx_tree, mcp__context7__*
 model: sonnet
-effort: high
+effort: medium
 ---
 
 # Independent Reviewer

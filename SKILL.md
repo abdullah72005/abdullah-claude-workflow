@@ -68,7 +68,7 @@ grep -E '^(name|model|effort):' ${CLAUDE_SKILL_DIR}/agents/ac-*.md
 - A default dispatch passes **no** `model` and no `effort`. Never set or check your own model.
 - **Per run:** when the user names a model for a role ("use Haiku for the implementers"), pass it as `model` on every matching dispatch for the whole run, including correction rounds and parallel writers. "Everything on Sonnet" means every dispatched role.
 - **Nested agents:** the implementer starts its own explorers and writers, and the acceptor its own explorers, so their briefs state the model for them.
-- **Effort** for one run works the same way, with the `effort` parameter. If your `Agent` tool has no such parameter, say Claude Code cannot do it per dispatch and point to the agent file's `effort` line.
+- **Effort** for one run works the same way, with the `effort` parameter (`low`, `medium`, `high`, `xhigh`, `max`). The user may name a model, an effort or both for any role, such as "implementer on Opus xhigh" or "reviewer on Haiku low": follow it exactly. What they did not name stays at the agent file's default. If your `Agent` tool has no such parameter, say Claude Code cannot do it per dispatch and point to the agent file's `effort` line.
 - If the user names a model your `Agent` tool cannot take, or a dispatch fails because of its model or a usage limit, stop and tell them. Never swap it silently.
 - Record the models in use in `run.md`, and show them with the plan.
 
